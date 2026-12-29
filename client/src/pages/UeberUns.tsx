@@ -13,10 +13,9 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import Layout from "../components/Layout";
-import { useSystemCheck } from "../contexts/SystemCheckContext";
 
 export default function UeberUns() {
-  const { openSystemCheck } = useSystemCheck();
+  const systemCheckUrl = "/projektanfrage?projekt=system-check";
 
   const benefits = [
     {
@@ -67,12 +66,12 @@ export default function UeberUns() {
               <p className="text-lg sm:text-xl lg:text-2xl text-slate-400 leading-relaxed max-w-3xl mb-12 font-medium">
                 Geenie Media ist kein Dienstleister für Werbeversprechen. Wir sind die operative Instanz, die dein Unternehmen digital auf Premium-Niveau hebt und dort hält.
               </p>
-              <button 
-                onClick={openSystemCheck}
+              <Link
+                href={systemCheckUrl}
                 className="bg-[#DEFF9A] hover:bg-[#cbf47d] text-[#050505] px-10 py-5 font-mono font-bold flex items-center justify-center gap-3 transition-all active:scale-[0.98] uppercase tracking-wider"
               >
                 System-Check starten <ArrowRight className="w-5 h-5" />
-              </button>
+              </Link>
             </div>
           </div>
         </section>
@@ -206,12 +205,12 @@ export default function UeberUns() {
               <p className="text-xl lg:text-2xl font-medium mb-12 max-w-2xl mx-auto text-slate-400">
                 Lass uns prüfen, wie wir dein Können in ein digitales System übersetzen, das Premium-Kunden anzieht.
               </p>
-              <button 
-                onClick={openSystemCheck}
+              <Link
+                href={systemCheckUrl}
                 className="inline-flex bg-[#DEFF9A] hover:bg-[#cbf47d] text-[#050505] px-12 py-6 font-mono font-bold items-center justify-center gap-3 transition-all active:scale-[0.98] uppercase tracking-wider"
               >
                 System-Check starten <ArrowRight className="w-5 h-5" />
-              </button>
+              </Link>
             </div>
           </div>
         </section>

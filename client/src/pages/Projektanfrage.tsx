@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import Layout from "../components/Layout";
-import { useSystemCheck } from "../contexts/SystemCheckContext";
 import {
   getOrAssignVariant,
   trackProjectRequestStart,
@@ -25,7 +24,9 @@ const PROJECT_REQUEST_EXPERIMENT = {
 } as const;
 
 export default function Projektanfrage() {
-  const { openSystemCheck } = useSystemCheck();
+  const isSystemCheckRequest =
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("projekt") === "system-check";
   const [isSubmitting, setIsSubmitting] = useState(false);
   const hasTrackedFormStart = useRef(false);
 
@@ -42,9 +43,11 @@ export default function Projektanfrage() {
     company: "",
     email: "",
     phone: "",
-    projectType: "Website",
+    projectType: isSystemCheckRequest ? "System-Check / Beratung" : "Website / Landingpage",
     budget: "",
-    message: ""
+    message: isSystemCheckRequest
+      ? "Ich möchte einen kostenlosen 15-Minuten System-Check buchen."
+      : ""
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -221,6 +224,7 @@ export default function Projektanfrage() {
                   value={formData.projectType}
                   onChange={(e) => setFormData({...formData, projectType: e.target.value})}
                 >
+                  <option>System-Check / Beratung</option>
                   <option>Website / Landingpage</option>
                   <option>Branding / Corporate Design</option>
                   <option>Printmedien (Flyer, Broschüren)</option>
