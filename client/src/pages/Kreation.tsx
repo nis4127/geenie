@@ -18,11 +18,8 @@ import {
   Sparkles
 } from "lucide-react";
 import Layout from "../components/Layout";
-import { useSystemCheck } from "../contexts/SystemCheckContext";
 
 export default function Kreation() {
-  const { openSystemCheck } = useSystemCheck();
-
   const digitalServices = [
     {
       title: "Unternehmenswebsites",

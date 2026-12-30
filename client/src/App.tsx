@@ -6,7 +6,6 @@ import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import CookieConsent from "./components/CookieConsent";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import { SystemCheckProvider } from "./contexts/SystemCheckContext";
 import { trackPageView } from "./lib/analytics";
 const Home = lazy(() => import("./pages/Home"));
 const Kreation = lazy(() => import("./pages/Kreation"));
@@ -74,14 +73,12 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="dark">
-        <SystemCheckProvider>
-          <TooltipProvider>
-            <Toaster position="top-right" />
-            <Router />
-            <ScrollToTop />
-            <CookieConsent />
-          </TooltipProvider>
-        </SystemCheckProvider>
+        <TooltipProvider>
+          <Toaster position="top-right" />
+          <Router />
+          <ScrollToTop />
+          <CookieConsent />
+        </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
