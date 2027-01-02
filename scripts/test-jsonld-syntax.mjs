@@ -27,6 +27,13 @@ let failed = 0;
 for (const filePath of htmlFiles) {
   const html = await readFile(filePath, "utf8");
   const blocks = [...html.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  const isNoindex = [...html.matchAll(/<meta\b[^>]*>/gi)].some(([tag]) =>
+    /\bname=["']robots["']/i.test(tag) && /\bcontent=["'][^"']*\bnoindex\b/i.test(tag)
+  );
+  if (blocks.length === 0 && isNoindex) {
+    console.log(`SKIP ${filePath}: bewusst noindex; JSON-LD ist optional`);
+    continue;
+  }
   if (blocks.length === 0) {
     console.error(`FAIL ${filePath}: kein application/ld+json-Block gefunden`);
     failed += 1;
