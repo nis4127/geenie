@@ -48,7 +48,7 @@ export const homeContent = {
   proof: {
     heading: "Aus der Praxis statt aus dem Lehrbuch.",
     subheadline:
-      "Keine Leistungskataloge, sondern echte Engpässe, Entscheidungen und Systeme – dort, wo Marke im Alltag greifen muss.",
+      "Echte Engpässe, Entscheidungen und Systeme aus der Praxis – wo Marke im Alltag greifen muss.",
     editorialNote:
       "Echte Zahlen, Namen und Zitate erscheinen nur mit Freigabe. Wo noch Platzhalter stehen, arbeiten wir mit anonymisierten Mustern aus dem Alltag.",
   },
@@ -96,6 +96,8 @@ export const homeFaqs = [
 export interface ReferenceBase {
   id: string;
   category: "Web & System" | "Kreation & Marke" | "Print & Showroom";
+  tag: string;
+  title: string;
   customer: string;
   industry: string;
   scope: string;
@@ -103,10 +105,13 @@ export interface ReferenceBase {
   message: string;
   conflict: string;
   actor: string;
+  solution: string;
   plot: string;
   sensoryProof: string;
   outcome: string;
   nextStep: string;
+  relatedHref?: string;
+  linkLabel?: string;
 }
 
 /** Only a released case can have a story URL; drafts cannot create dead links. */
@@ -116,54 +121,69 @@ export type ReferenceCase = ReferenceBase &
     | { status: "published"; storyHref: string }
   );
 
-/** Replace editorial placeholders with approved facts, then set status and storyHref. */
+/** Replace practice examples with approved facts, then set status and storyHref. */
 export const homeCases: ReferenceCase[] = [
   {
     id: "web-struktur",
     category: "Web & System",
     status: "placeholder",
     statusLabel: "Entwurf",
-    customer: "Handwerksbetrieb Region Basel",
-    industry: "Handwerk · System-Check + Website",
-    scope: "System-Check + Website",
-    message: "Gute Arbeit wird verständlich, wenn der digitale Weg dorthin ruhig und klar führt.",
-    conflict: "Die konkrete Ausgangslage wird anonymisiert ergänzt, sobald sie für die Veröffentlichung freigegeben ist.",
-    actor: "Geschäftsleitung und Team · Geenie Media als Strukturpartnerin",
-    plot: "Anfang: Einzelne Inhalte stehen nebeneinander. Zuspitzung: Interessierte müssen zu viel zusammensuchen. Auflösung: Die freigegebene Website ordnet Fragen, Leistungen und Anfrageweg.",
-    sensoryProof: "Hier folgt ein belegtes Detail aus Navigation, Kontaktweg oder mobiler Ansicht.",
-    outcome: "Platzhalter für den belegten Effekt oder einen freigegebenen O-Ton.",
-    nextStep: "Freigabe der anonymisierten Geschichte und des Webdetails.",
-  },
-  {
-    id: "kreation-marke",
-    category: "Kreation & Marke",
-    status: "placeholder",
-    statusLabel: "Entwurf",
-    customer: "Regionaler Dienstleister",
-    industry: "Dienstleistung · Markenauftritt",
-    scope: "Markensystem + Gestaltung",
-    message: "Ein eigenständiger Auftritt muss nicht allen gefallen – er muss den richtigen Menschen Orientierung geben.",
-    conflict: "Die konkrete Reibung zwischen bisherigem Auftritt und gewünschter Positionierung wird nach Freigabe eingetragen.",
-    actor: "Unternehmensleitung · Geenie Media als Marken- und Umsetzungspartnerin",
-    plot: "Anfang: Die Qualität des Angebots bleibt im Auftritt uneinheitlich. Zuspitzung: Jedes Medium erzählt die Marke anders. Auflösung: Ein verbindliches System gibt Sprache, Bild und Gestaltung eine gemeinsame Richtung.",
-    sensoryProof: "Hier folgt ein freigegebenes Detail aus Typografie, Bildsprache oder einem konkreten Touchpoint.",
-    outcome: "Platzhalter für den belegten Effekt oder einen freigegebenen O-Ton.",
-    nextStep: "Freigabe der Kundenbezeichnung und des sichtbaren Markendetails.",
+    tag: "Praxisbeispiel · Handwerk (Region Basel)",
+    title: "Vom Zettel-Chaos zur klaren Anfrage.",
+    customer: "Anonymisierter Handwerksbetrieb",
+    industry: "Handwerk · Praxisbeispiel",
+    scope: "Starter-Website + Anfrageformular",
+    message: "Eine klare Anfrage beginnt mit einem ruhigen digitalen Weg.",
+    conflict: "Gute Arbeit auf der Baustelle, aber eine veraltete Website ohne Struktur. Anfragen kamen per WhatsApp, Mail und Telefon rein – und die Hälfte der wichtigen Eckdaten fehlte.",
+    actor: "Betriebsleitung und Kundschaft · Geenie Media als Strukturpartnerin",
+    solution: "Eine ruhige Starter-Website mit klarem Aufbau und einem geführten Anfrage-Formular, das die wichtigsten Projektfragen vorab sauber einsammelt.",
+    plot: "Aus verstreuten Nachrichten wird ein geführter Anfrageweg: Die Website ordnet die ersten Fragen, bevor der Betrieb zum Telefon greift.",
+    sensoryProof: "Übersichtliche mobile Ansicht ohne Scroll-Ballast – in 3 Klicks zur vollständigen Anfrage.",
+    outcome: "Praxisbeispiel ohne behauptete Kennzahlen oder Kundenerfolg.",
+    nextStep: "Freigegebene Kundendaten können diesen Entwurf später ersetzen.",
+    relatedHref: "/starter-website",
+    linkLabel: "Beispiel ansehen",
   },
   {
     id: "print-showroom",
     category: "Print & Showroom",
     status: "placeholder",
     statusLabel: "Entwurf",
-    customer: "KMU aus der Region Basel",
-    industry: "KMU · Print- und Präsentationsmaterial",
-    scope: "Print-Mappe + Showroom-Muster",
-    message: "Wenn ein Auftritt im Gespräch auf dem Tisch liegt, wird Qualität nicht nur erklärt, sondern spürbar.",
-    conflict: "Die konkrete Ausgangslage und der frühere Medienmix werden nach Freigabe sachlich ergänzt.",
-    actor: "Geschäftsleitung im Kundentermin · Geenie Media als Kreations- und Systempartnerin",
-    plot: "Anfang: Das Angebot wird digital verschickt und schnell weggeklickt. Zuspitzung: Im Gespräch fehlt ein gemeinsamer Bezugspunkt. Auflösung: Eine abgestimmte Printlösung bringt Inhalt, Material und Gespräch an einen Ort.",
-    sensoryProof: "Hier folgt das belegte Detail: Papier, Grammatur, Bindung, Prägung oder ein freigegebenes Muster.",
-    outcome: "Platzhalter für den belegten Effekt im Kundentermin oder einen freigegebenen O-Ton.",
-    nextStep: "Freigabe des Materials und des sinnlichen Belegs.",
+    tag: "Praxisbeispiel · Beratung & Treuhand",
+    title: "Ein Angebot, das auf dem Tisch liegen bleibt.",
+    customer: "Anonymisierte Beratungs- und Treuhandpraxis",
+    industry: "Beratung & Treuhand · Praxisbeispiel",
+    scope: "Präsentationsmappe + Printsystem",
+    message: "Ein Angebot kann mehr sein als eine Zahl unten rechts.",
+    conflict: "Hochwertige Beratung, aber Offerten als austauschbares Standard-PDF. Im Preisvergleich zählte am Ende nur noch die Zahl unten rechts.",
+    actor: "Beratungsteam und Kundschaft im Gespräch · Geenie Media als Umsetzungspartnerin",
+    solution: "Einheitliche Präsentationsmappe mit strukturierten Einlegern, abgestimmt auf Website und Briefschaft – ein Auftritt aus einem Guss.",
+    plot: "Das Gespräch startet nicht mehr beim Preis: Eine abgestimmte Mappe gibt Leistungen, Haltung und nächstem Schritt einen gemeinsamen Ort.",
+    sensoryProof: "Schwerer Naturkarton, ruhige Typografie und dezente Blindprägung. Das Papier gibt dem Gespräch Gewicht, bevor der erste Satz fällt.",
+    outcome: "Praxisbeispiel ohne behauptete Kennzahlen oder Kundenerfolg.",
+    nextStep: "Freigegebene Kundendaten können diesen Entwurf später ersetzen.",
+    relatedHref: "/showroom",
+    linkLabel: "Muster im Showroom ansehen",
+  },
+  {
+    id: "kreation-marke",
+    category: "Kreation & Marke",
+    status: "placeholder",
+    statusLabel: "Entwurf",
+    tag: "Praxisbeispiel · Regionaler Dienstleister",
+    title: "Raus aus dem Flickenteppich.",
+    customer: "Anonymisierter regionaler Dienstleister",
+    industry: "Dienstleistung · Praxisbeispiel",
+    scope: "Markenfundament + Alltagstemplates",
+    message: "Ein klares Markenfundament macht gute Arbeit auf jedem Kanal erkennbar.",
+    conflict: "Über die Jahre gewachsen mit drei verschiedenen Logos, unterschiedlichen Farben auf Fahrzeug, Flyer und Website – jeder Mitarbeitende erklärte das Angebot anders.",
+    actor: "Unternehmensleitung und Mitarbeitende · Geenie Media als Markenpartnerin",
+    solution: "Ein klares Markenfundament ohne unnötigen Schnickschnack: reduzierte Gestaltung, klare Sprachregelung und sofort nutzbare Vorlagen für den Alltag.",
+    plot: "Aus drei Versionen wird eine gemeinsame Sprache: Gestaltung und Vorlagen helfen dem Team, das Angebot gleich klar zu erklären.",
+    sensoryProof: "Vom Fahrzeug-Aufkleber bis zur E-Mail-Signatur wirkt alles wie aus einer Hand – erkennbar auf den ersten Blick.",
+    outcome: "Praxisbeispiel ohne behauptete Kennzahlen oder Kundenerfolg.",
+    nextStep: "Freigegebene Kundendaten können diesen Entwurf später ersetzen.",
+    relatedHref: "/ueber-uns",
+    linkLabel: "Arbeitsweise entdecken",
   },
 ];

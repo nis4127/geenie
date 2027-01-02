@@ -7,8 +7,6 @@ export default function ReferenceCard({
 }: {
   reference: ReferenceCase;
 }) {
-  const isPlaceholder = reference.status === "placeholder";
-
   return (
     <article
       className="flex h-full flex-col border-t border-tactical-grey py-7 sm:py-9"
@@ -23,20 +21,17 @@ export default function ReferenceCard({
           {reference.statusLabel}
         </span>
       </div>
-      <h3 className="mt-7 text-2xl text-signal-white">{reference.customer}</h3>
+      <p className="mt-7 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+        {reference.tag}
+      </p>
+      <h3 className="mt-3 text-2xl leading-tight text-signal-white">{reference.title}</h3>
       <p className="mt-2 text-sm text-slate-400">
         {reference.industry} · {reference.scope}
       </p>
       <dl className="mt-7 flex-1 space-y-5 text-sm leading-relaxed">
         <div>
-          <dt className="mb-1 font-mono text-[11px] uppercase tracking-wider text-geenie-gold">
-            Botschaft
-          </dt>
-          <dd className="text-signal-white">{reference.message}</dd>
-        </div>
-        <div>
           <dt className="mb-1 font-mono text-[11px] uppercase tracking-wider text-slate-400">
-            Konflikt / Ausgangslage
+            Ausgangslage / Konflikt
           </dt>
           <dd className="text-slate-300">{reference.conflict}</dd>
         </div>
@@ -48,23 +43,15 @@ export default function ReferenceCard({
         </div>
         <div>
           <dt className="mb-1 font-mono text-[11px] uppercase tracking-wider text-slate-400">
-            Plot
+            Lösung / System
           </dt>
-          <dd className="text-slate-300">{reference.plot}</dd>
+          <dd className="text-slate-300">{reference.solution}</dd>
         </div>
         <div>
           <dt className="mb-1 font-mono text-[11px] uppercase tracking-wider text-slate-400">
             Sinnlicher Beweis
           </dt>
           <dd className="text-slate-300">{reference.sensoryProof}</dd>
-        </div>
-        <div>
-          <dt className="mb-1 font-mono text-[11px] uppercase tracking-wider text-slate-400">
-            Ergebnis &amp; nächster Schritt
-          </dt>
-          <dd className="text-slate-300">
-            {reference.outcome} {reference.nextStep}
-          </dd>
         </div>
       </dl>
       {reference.status === "published" ? (
@@ -74,6 +61,16 @@ export default function ReferenceCard({
         >
           Geschichte lesen <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
+      ) : reference.relatedHref ? (
+        <div className="mt-7">
+          <a
+            href={reference.relatedHref}
+            className="inline-flex min-h-11 items-center gap-3 text-sm font-medium text-system-lime transition-colors hover:text-signal-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-system-lime"
+          >
+            {reference.linkLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <p className="mt-2 text-xs text-slate-400">Praxisbeispiel · keine freigegebene Kundenreferenz</p>
+        </div>
       ) : (
         <div className="mt-7">
           <button
