@@ -19,32 +19,52 @@ export default function ReferenceCard({
         <span className="font-mono text-xs uppercase tracking-wider text-system-lime">
           {reference.category}
         </span>
-        {isPlaceholder && (
-          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-            Platzhalter
-          </span>
-        )}
+        <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+          {reference.statusLabel}
+        </span>
       </div>
       <h3 className="mt-7 text-2xl text-signal-white">{reference.customer}</h3>
-      <p className="mt-2 text-sm text-slate-400">{reference.industry}</p>
+      <p className="mt-2 text-sm text-slate-400">
+        {reference.industry} · {reference.scope}
+      </p>
       <dl className="mt-7 flex-1 space-y-5 text-sm leading-relaxed">
         <div>
+          <dt className="mb-1 font-mono text-[11px] uppercase tracking-wider text-geenie-gold">
+            Botschaft
+          </dt>
+          <dd className="text-signal-white">{reference.message}</dd>
+        </div>
+        <div>
           <dt className="mb-1 font-mono text-[11px] uppercase tracking-wider text-slate-400">
-            Ausgangslage
+            Konflikt / Ausgangslage
           </dt>
           <dd className="text-slate-300">{reference.conflict}</dd>
         </div>
         <div>
           <dt className="mb-1 font-mono text-[11px] uppercase tracking-wider text-slate-400">
-            Lösung / System
+            Akteur
           </dt>
-          <dd className="text-slate-300">{reference.solution}</dd>
+          <dd className="text-slate-300">{reference.actor}</dd>
         </div>
         <div>
           <dt className="mb-1 font-mono text-[11px] uppercase tracking-wider text-slate-400">
-            Spürbares Detail
+            Plot
+          </dt>
+          <dd className="text-slate-300">{reference.plot}</dd>
+        </div>
+        <div>
+          <dt className="mb-1 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+            Sinnlicher Beweis
           </dt>
           <dd className="text-slate-300">{reference.sensoryProof}</dd>
+        </div>
+        <div>
+          <dt className="mb-1 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+            Ergebnis &amp; nächster Schritt
+          </dt>
+          <dd className="text-slate-300">
+            {reference.outcome} {reference.nextStep}
+          </dd>
         </div>
       </dl>
       {reference.status === "published" ? (

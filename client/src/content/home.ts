@@ -47,8 +47,10 @@ export const homeContent = {
   },
   proof: {
     heading: "Aus der Praxis statt aus dem Lehrbuch.",
-    placeholderNote:
-      "Hier entstehen unsere Kundengeschichten. Die Projektkarten sind noch Platzhalter – echte Beispiele veröffentlichen wir nach Freigabe.",
+    subheadline:
+      "Keine Leistungskataloge, sondern echte Engpässe, Entscheidungen und Systeme – dort, wo Marke im Alltag greifen muss.",
+    editorialNote:
+      "Echte Zahlen, Namen und Zitate erscheinen nur mit Freigabe. Wo noch Platzhalter stehen, arbeiten wir mit anonymisierten Mustern aus dem Alltag.",
   },
   entry: {
     heading: "Noch nicht sicher, wo du anfangen sollst?",
@@ -93,12 +95,18 @@ export const homeFaqs = [
 
 export interface ReferenceBase {
   id: string;
-  category: string;
+  category: "Web & System" | "Kreation & Marke" | "Print & Showroom";
   customer: string;
   industry: string;
+  scope: string;
+  statusLabel: "Freigegeben" | "Entwurf";
+  message: string;
   conflict: string;
-  solution: string;
+  actor: string;
+  plot: string;
   sensoryProof: string;
+  outcome: string;
+  nextStep: string;
 }
 
 /** Only a released case can have a story URL; drafts cannot create dead links. */
@@ -112,32 +120,50 @@ export type ReferenceCase = ReferenceBase &
 export const homeCases: ReferenceCase[] = [
   {
     id: "web-struktur",
-    category: "Web & Struktur",
+    category: "Web & System",
     status: "placeholder",
-    customer: "Kundenname folgt",
-    industry: "Branche nach Freigabe",
-    conflict: "Die konkrete Ausgangslage ergänzen wir mit dem Kunden.",
-    solution: "Das umgesetzte System zeigen wir nach Freigabe.",
-    sensoryProof: "Hier folgt ein echtes Detail aus dem Webprojekt.",
+    statusLabel: "Entwurf",
+    customer: "Handwerksbetrieb Region Basel",
+    industry: "Handwerk · System-Check + Website",
+    scope: "System-Check + Website",
+    message: "Gute Arbeit wird verständlich, wenn der digitale Weg dorthin ruhig und klar führt.",
+    conflict: "Die konkrete Ausgangslage wird anonymisiert ergänzt, sobald sie für die Veröffentlichung freigegeben ist.",
+    actor: "Geschäftsleitung und Team · Geenie Media als Strukturpartnerin",
+    plot: "Anfang: Einzelne Inhalte stehen nebeneinander. Zuspitzung: Interessierte müssen zu viel zusammensuchen. Auflösung: Die freigegebene Website ordnet Fragen, Leistungen und Anfrageweg.",
+    sensoryProof: "Hier folgt ein belegtes Detail aus Navigation, Kontaktweg oder mobiler Ansicht.",
+    outcome: "Platzhalter für den belegten Effekt oder einen freigegebenen O-Ton.",
+    nextStep: "Freigabe der anonymisierten Geschichte und des Webdetails.",
   },
   {
     id: "kreation-marke",
     category: "Kreation & Marke",
     status: "placeholder",
-    customer: "Kundenname folgt",
-    industry: "Branche nach Freigabe",
-    conflict: "Die konkrete Ausgangslage ergänzen wir mit dem Kunden.",
-    solution: "Den realisierten Markenauftritt zeigen wir nach Freigabe.",
-    sensoryProof: "Hier folgt ein echtes Gestaltungsdetail.",
+    statusLabel: "Entwurf",
+    customer: "Regionaler Dienstleister",
+    industry: "Dienstleistung · Markenauftritt",
+    scope: "Markensystem + Gestaltung",
+    message: "Ein eigenständiger Auftritt muss nicht allen gefallen – er muss den richtigen Menschen Orientierung geben.",
+    conflict: "Die konkrete Reibung zwischen bisherigem Auftritt und gewünschter Positionierung wird nach Freigabe eingetragen.",
+    actor: "Unternehmensleitung · Geenie Media als Marken- und Umsetzungspartnerin",
+    plot: "Anfang: Die Qualität des Angebots bleibt im Auftritt uneinheitlich. Zuspitzung: Jedes Medium erzählt die Marke anders. Auflösung: Ein verbindliches System gibt Sprache, Bild und Gestaltung eine gemeinsame Richtung.",
+    sensoryProof: "Hier folgt ein freigegebenes Detail aus Typografie, Bildsprache oder einem konkreten Touchpoint.",
+    outcome: "Platzhalter für den belegten Effekt oder einen freigegebenen O-Ton.",
+    nextStep: "Freigabe der Kundenbezeichnung und des sichtbaren Markendetails.",
   },
   {
     id: "print-showroom",
     category: "Print & Showroom",
     status: "placeholder",
-    customer: "Kundenname folgt",
-    industry: "Branche nach Freigabe",
-    conflict: "Die konkrete Ausgangslage ergänzen wir mit dem Kunden.",
-    solution: "Die realisierte Printlösung zeigen wir nach Freigabe.",
-    sensoryProof: "Hier folgt ein echtes Material- oder Druckdetail.",
+    statusLabel: "Entwurf",
+    customer: "KMU aus der Region Basel",
+    industry: "KMU · Print- und Präsentationsmaterial",
+    scope: "Print-Mappe + Showroom-Muster",
+    message: "Wenn ein Auftritt im Gespräch auf dem Tisch liegt, wird Qualität nicht nur erklärt, sondern spürbar.",
+    conflict: "Die konkrete Ausgangslage und der frühere Medienmix werden nach Freigabe sachlich ergänzt.",
+    actor: "Geschäftsleitung im Kundentermin · Geenie Media als Kreations- und Systempartnerin",
+    plot: "Anfang: Das Angebot wird digital verschickt und schnell weggeklickt. Zuspitzung: Im Gespräch fehlt ein gemeinsamer Bezugspunkt. Auflösung: Eine abgestimmte Printlösung bringt Inhalt, Material und Gespräch an einen Ort.",
+    sensoryProof: "Hier folgt das belegte Detail: Papier, Grammatur, Bindung, Prägung oder ein freigegebenes Muster.",
+    outcome: "Platzhalter für den belegten Effekt im Kundentermin oder einen freigegebenen O-Ton.",
+    nextStep: "Freigabe des Materials und des sinnlichen Belegs.",
   },
 ];

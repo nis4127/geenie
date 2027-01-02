@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, FileText } from "lucide-react";
 import Layout from "@/components/Layout";
 import ReferenceCard from "@/components/home/ReferenceCard";
-import { homeCases, homeContent, homeFaqs } from "@/content/home";
+import { homeCases, homeContent, homeFaqs, type ReferenceCase } from "@/content/home";
 import { useCtaExperiment } from "@/hooks/useCtaExperiment";
 
 const HOME_CTA_EXPERIMENT = {
@@ -19,6 +20,10 @@ const kicker =
 
 export default function Home() {
   const { variant, onCtaClick } = useCtaExperiment(HOME_CTA_EXPERIMENT);
+  const [caseFilter, setCaseFilter] = useState<"Alle" | ReferenceCase["category"]>("Alle");
+  const visibleCases = caseFilter === "Alle"
+    ? homeCases
+    : homeCases.filter(reference => reference.category === caseFilter);
 
   return (
     <Layout>
@@ -176,28 +181,45 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Proof — editable drafts are explicitly separated from existing evidence. */}
+      {/* 4. References — story template with explicit evidence status. */}
       <section
         id="referenzen"
         aria-labelledby="home-proof-title"
         className="scroll-mt-28 border-b border-tactical-grey bg-graphite py-20 sm:py-24 lg:py-28"
       >
         <div className="container">
-          <p className={kicker}>03 / Geschichten aus der Praxis</p>
+          <p className={kicker}>Referenzen &amp; Geschichten</p>
           <h2
             id="home-proof-title"
             className="mt-5 max-w-3xl text-3xl leading-tight sm:text-4xl lg:text-5xl"
           >
             {homeContent.proof.heading}
           </h2>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-400">
-            {homeContent.proof.placeholderNote}
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">
+            {homeContent.proof.subheadline}
           </p>
-          <div className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
-            {homeCases.map(reference => (
+          <div className="mt-9 flex flex-wrap gap-2 border-y border-tactical-grey py-4" aria-label="Referenzen filtern">
+            {(["Alle", "Web & System", "Kreation & Marke", "Print & Showroom"] as const).map(filter => (
+              <button
+                key={filter}
+                type="button"
+                onClick={() => setCaseFilter(filter)}
+                aria-pressed={caseFilter === filter}
+                className={`min-h-10 border px-3 py-2 text-left font-mono text-[10px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-system-lime ${caseFilter === filter ? "border-system-lime bg-system-lime text-operator-black" : "border-tactical-grey text-slate-400 hover:border-system-lime hover:text-signal-white"}`}
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
+          <div className="mt-10 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+            {visibleCases.map(reference => (
               <ReferenceCard key={reference.id} reference={reference} />
             ))}
           </div>
+          <aside className="mt-10 border-l-2 border-geenie-gold bg-operator-black px-5 py-5 text-sm leading-relaxed text-slate-300" aria-label="Redaktioneller Hinweis">
+            <p className="font-mono text-[10px] uppercase tracking-wider text-geenie-gold">Redaktioneller Status</p>
+            <p className="mt-2">{homeContent.proof.editorialNote}</p>
+          </aside>
           <div className="mt-9 border-t border-tactical-grey pt-10 sm:mt-12">
             <div className="grid gap-9 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-7">
@@ -266,6 +288,16 @@ export default function Home() {
                 </blockquote>
               </div>
             </details>
+          </div>
+          <div className="mt-14 border-t border-tactical-grey pt-10 sm:mt-16 sm:flex sm:items-end sm:justify-between sm:gap-10">
+            <div>
+              <p className={kicker}>Der nächste Schritt</p>
+              <h3 className="mt-4 text-3xl leading-tight sm:text-4xl">Dein Projekt hat eine eigene Vorgeschichte.</h3>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">Lass uns kurz prüfen, ob ein System-Check, eine Starter-Website oder ein Showroom-Muster der sinnvollste nächste Schritt ist.</p>
+            </div>
+            <a href="/projektanfrage" onClick={() => onCtaClick("mid_page")} className={`${primaryLink} mt-7 shrink-0 sm:mt-0`}>
+              Erstgespräch anfragen <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>
