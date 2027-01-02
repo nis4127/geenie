@@ -1,212 +1,39 @@
-import React from "react";
-import { Link } from "wouter"; 
-import { 
-  ArrowRight, 
-  CheckCircle2, 
-  Smartphone,
-  Globe,
-  Layout as LayoutIcon,
-  Maximize,
-  Settings,
-  Palette,
-  CreditCard,
-  FileText,
-  BookOpen,
-  Printer,
-  Briefcase,
-  Share2,
-  Sparkles
-} from "lucide-react";
+import { ArrowRight, BookOpen, Briefcase, Globe, Palette, Printer, Share2, Smartphone, Sparkles, type LucideIcon } from "lucide-react";
 import Layout from "../components/Layout";
+import { FitCheck, OpenFactNote, PlotSteps, StoryCta, StoryFaq } from "../components/StoryBlocks";
+
+const digitalServices: Array<{ icon: LucideIcon; title: string; text: string }> = [
+  { icon: Globe, title: "Unternehmenswebsites", text: "Ein digitaler Auftritt, der Leistungen ordnet und den nächsten Schritt nicht versteckt." },
+  { icon: Smartphone, title: "Responsive Umsetzung", text: "Die gleiche Klarheit auf dem kleinen Bildschirm, wenn jemand zwischen zwei Terminen sucht." },
+  { icon: Sparkles, title: "Technische Basis", text: "Saubere Performance und eine Struktur, die nicht schon beim ersten Zusatzwunsch bricht." },
+];
+const printServices: Array<{ icon: LucideIcon; title: string; text: string }> = [
+  { icon: Palette, title: "Corporate Design", text: "Ein visuelles Fundament, das nicht nur im PDF, sondern im Alltag des Teams funktioniert." },
+  { icon: BookOpen, title: "Broschüren & Papeterie", text: "Inhalte, die man aufschlagen, weitergeben und im Gespräch wiederfinden kann." },
+  { icon: Briefcase, title: "Geschäftsausstattung", text: "Briefschaft, Karten und Vorlagen, die nicht aus drei verschiedenen Marken sprechen." },
+  { icon: Printer, title: "Druckdaten & Abwicklung", text: "Saubere Daten und eine koordinierte Umsetzung; konkrete Spezifikationen werden vorab bestätigt." },
+  { icon: Share2, title: "Social Media Grafiken", text: "Wiedererkennbare Assets für den digitalen Alltag, statt jedes Mal bei null anzufangen." },
+];
+
+const faqs = [
+  { question: "Was, wenn unser Auftritt über Jahre gewachsen ist?", answer: "Dann starten wir nicht mit dem Radiergummi. Wir schauen, was tragfähig ist, wo Widersprüche entstehen und welches kleine System im Alltag zuerst Ruhe bringt." },
+  { question: "Warum nicht einfach ein Logo und ein paar Vorlagen?", answer: "Ein einzelnes Element löst selten die Reibung zwischen Website, Fahrzeug, Offerte und Gespräch. Wir verbinden die Touchpoints so weit, wie es für euren Alltag sinnvoll ist." },
+  { question: "Wie läuft die Freigabe ab?", answer: "Wir arbeiten in klaren Etappen: Richtung, konkrete Anwendung, finale Daten. Freigaben, Inhalte und allfällige Korrekturschleifen werden vor dem Projektstart transparent vereinbart." },
+  { question: "Sind Druckpreise und Grammaturen im Leistungsumfang festgelegt?", answer: "Nein. Papier, Veredelung, Auflage und Produktion hängen vom Zweck ab. Diese Angaben sind offen und werden pro Projekt anhand eines konkreten Musters oder einer Offerte bestätigt." },
+];
 
 export default function Kreation() {
-  const digitalServices = [
-    {
-      title: "Unternehmenswebsites",
-      description: "Professionelle Webauftritte, die Ihre Marke digital zum Leben erwecken.",
-      icon: <Globe className="w-6 h-6 text-[#DEFF9A]" />
-    },
-    {
-      title: "Landingpages",
-      description: "Hochperformante Einzelseiten für maximale Conversion Ihrer Marketing-Kampagnen.",
-      icon: <LayoutIcon className="w-6 h-6 text-[#DEFF9A]" />
-    },
-    {
-      title: "Conversion-optimiert",
-      description: "Webseiten, die Besucher in Kunden verwandeln – psychologisch und technisch optimiert.",
-      icon: <Sparkles className="w-6 h-6 text-[#DEFF9A]" />
-    },
-    {
-      title: "Responsive Umsetzung",
-      description: "Perfekte Darstellung auf allen Endgeräten – vom Smartphone bis zum Desktop.",
-      icon: <Smartphone className="w-6 h-6 text-[#DEFF9A]" />
-    },
-    {
-      title: "Technische Optimierung",
-      description: "Blitzschnelle Ladezeiten und saubere technische Basis für SEO und Performance.",
-      icon: <Settings className="w-6 h-6 text-[#DEFF9A]" />
-    }
-  ];
-
-  const printServices = [
-    {
-      title: "Corporate Design",
-      description: "Ein konsistentes visuelles Erscheinungsbild für Ihre gesamte Marke.",
-      icon: <Palette className="w-6 h-6 text-[#1B6BFF]" />
-    },
-    {
-      title: "Visitenkarten",
-      description: "Hinterlassen Sie einen bleibenden Eindruck bei jedem physischen Kontakt.",
-      icon: <CreditCard className="w-6 h-6 text-[#1B6BFF]" />
-    },
-    {
-      title: "Flyer & Broschüren",
-      description: "Hochwertige Printmedien, die Ihre Botschaft greifbar machen.",
-      icon: <BookOpen className="w-6 h-6 text-[#1B6BFF]" />
-    },
-    {
-      title: "Geschäftsausstattung",
-      description: "Vom Briefpapier bis zum Couvert – alles aus einem Guss.",
-      icon: <Briefcase className="w-6 h-6 text-[#1B6BFF]" />
-    },
-    {
-      title: "Druckdaten & Abwicklung",
-      description: "Wir erstellen druckfertige Daten und kümmern uns um die Koordination.",
-      icon: <Printer className="w-6 h-6 text-[#1B6BFF]" />
-    },
-    {
-      title: "Social Media Grafiken",
-      description: "Professionelle Assets für Ihren digitalen Auftritt in sozialen Netzwerken.",
-      icon: <Share2 className="w-6 h-6 text-[#1B6BFF]" />
-    }
-  ];
-
   return (
     <Layout>
       <div className="flex flex-col">
-      {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 overflow-hidden border-b border-[#242832]">
-        <div className="absolute inset-0 opacity-40 mix-blend-screen pointer-events-none">
-          <img 
-            src="/assets/bg-services.webp" 
-            alt="Kreation Background" 
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="absolute inset-0 bg-[radial-gradient(#242832_1px,transparent_1px)] [background-size:24px_24px] opacity-25 pointer-events-none"></div>
-
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#111318] border border-[#DEFF9A] border-opacity-20 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DEFF9A] animate-pulse"></span>
-              <span className="text-[10px] font-mono tracking-widest text-[#DEFF9A] uppercase">Sichtbarkeit &bull; Ästhetik &bull; Performance</span>
-            </div>
-
-            <h1 className="font-bold text-5xl sm:text-6xl lg:text-8xl tracking-tight leading-[0.9] mb-8 uppercase">
-              Qualität braucht <br />
-              <span className="text-[#DEFF9A]">Sichtbarkeit.</span>
-            </h1>
-
-            <p className="text-lg sm:text-xl lg:text-2xl text-slate-400 leading-relaxed max-w-3xl mb-12 font-medium">
-              Von der technischen Exzellenz bis zum haptischen Erlebnis: Wir übersetzen dein Können in ein konsistentes System, das Vertrauen schafft und Ergebnisse liefert.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-6 justify-center w-full sm:w-auto">
-              <Link href="/projektanfrage">
-                <a className="bg-[#DEFF9A] hover:bg-[#cbf47d] text-[#050505] px-10 py-5 font-mono font-bold flex items-center justify-center gap-3 transition-all active:scale-[0.98] uppercase tracking-wider">
-                  Projekt anfragen <ArrowRight className="w-5 h-5" />
-                </a>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Digitale Umsetzung */}
-      <section className="py-24 bg-[#111318] border-b border-[#242832] relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 mix-blend-screen pointer-events-none">
-          <img 
-            src="/assets/bg-transformation.webp" 
-            alt="Digital Background" 
-            className="w-full h-full object-cover"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-4xl mx-auto mb-20">
-            <span className="text-xs font-mono text-[#DEFF9A] tracking-[0.2em] uppercase font-bold">Web & Digital &bull; Systembau</span>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mt-4 uppercase leading-tight">Digitale <br />Umsetzung.</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#242832] max-w-6xl mx-auto border border-[#242832]">
-            {digitalServices.map((service, index) => (
-              <div key={index} className="bg-[#050505] p-12 transition-all group">
-                <div className="mb-8">{service.icon}</div>
-                <h3 className="text-2xl font-bold mb-4 text-[#F6F4EA] uppercase tracking-tight">{service.title}</h3>
-                <p className="text-slate-400 leading-relaxed font-medium">{service.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Print & Design */}
-      <section className="py-24 bg-[#050505] border-b border-[#242832] relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 mix-blend-screen pointer-events-none">
-          <img 
-            src="/assets/bg-problem.webp" 
-            alt="Design Background" 
-            className="w-full h-full object-cover"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-4xl mx-auto mb-20">
-            <span className="text-xs font-mono text-[#1B6BFF] tracking-[0.2em] uppercase font-bold">Branding & Print &bull; Ästhetik</span>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mt-4 uppercase leading-tight">Print & <br />Design.</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#242832] max-w-6xl mx-auto border border-[#242832]">
-            {printServices.map((service, index) => (
-              <div key={index} className="bg-[#111318] p-12 transition-all group">
-                <div className="mb-8">{service.icon}</div>
-                <h3 className="text-2xl font-bold mb-4 text-[#F6F4EA] uppercase tracking-tight">{service.title}</h3>
-                <p className="text-slate-400 leading-relaxed font-medium">{service.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-24 bg-[#111318] relative overflow-hidden border-b border-[#242832]">
-        <div className="absolute inset-0 opacity-20 mix-blend-screen pointer-events-none">
-          <img 
-            src="/assets/bg-cta.webp" 
-            alt="CTA Background" 
-            className="w-full h-full object-cover"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div className="container mx-auto px-6 relative z-10 text-center">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-8 uppercase leading-[0.9]">
-              Bereit für <br /><span className="text-[#DEFF9A]">echte Sichtbarkeit?</span>
-            </h2>
-            <p className="text-xl lg:text-2xl font-medium mb-12 max-w-2xl mx-auto text-slate-400">
-              Wir übersetzen dein Können in ein digitales System, das Premium-Kunden anzieht und deine Qualität sichtbar macht.
-            </p>
-            <Link href="/projektanfrage">
-              <a className="inline-flex bg-[#DEFF9A] hover:bg-[#cbf47d] text-[#050505] px-12 py-6 font-mono font-bold items-center justify-center gap-3 transition-all active:scale-[0.98] uppercase tracking-wider">
-                Projekt anfragen <ArrowRight className="w-5 h-5" />
-              </a>
-            </Link>
-          </div>
-        </div>
-      </section>
+        <section className="relative overflow-hidden border-b border-[#242832] py-24 lg:py-32"><div className="absolute inset-0 opacity-30 mix-blend-screen"><img src="/assets/bg-services.webp" alt="" className="h-full w-full object-cover" /></div><div className="absolute inset-0 bg-[radial-gradient(#242832_1px,transparent_1px)] [background-size:24px_24px] opacity-25" /><div className="container relative z-10 mx-auto px-6"><div className="max-w-5xl"><div className="mb-6 inline-flex items-center gap-2 border border-[#DEFF9A]/20 bg-[#111318] px-3 py-1"><span className="h-1.5 w-1.5 rounded-full bg-[#DEFF9A]" /><span className="font-mono text-[10px] uppercase tracking-widest text-[#DEFF9A]">Kreation &amp; Umsetzung / Web bis Print</span></div><h1 className="max-w-5xl text-5xl font-bold uppercase leading-[0.9] tracking-[-0.055em] sm:text-7xl lg:text-8xl">Wenn jeder Touchpoint anders klingt, <span className="text-[#DEFF9A]">verliert Qualität ihre Spur.</span></h1><p className="mt-8 max-w-3xl text-xl leading-relaxed text-slate-300 sm:text-2xl">Wir verbinden digitale Umsetzung, Marke und Print zu einem System, das Kundinnen und Kunden Orientierung gibt – und eurem Team nicht noch mehr Erklärarbeit auflädt.</p><a href="/projektanfrage" className="mt-10 inline-flex min-h-14 items-center gap-3 bg-[#DEFF9A] px-7 py-4 font-mono text-sm font-bold uppercase tracking-wider text-[#050505] hover:bg-[#cbf47d]">Projekt besprechen <ArrowRight className="h-4 w-4" /></a></div></div></section>
+        <section className="border-b border-[#242832] bg-[#111318] px-6 py-20 sm:py-28 lg:px-12 lg:py-36"><div className="container mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-28"><div><p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#DEFF9A]">01 / Der Reibungsmoment</p><h2 className="mt-5 max-w-md text-4xl font-bold leading-tight tracking-[-0.04em] sm:text-5xl">Gute Arbeit, aber fünf verschiedene Versionen davon.</h2></div><div className="max-w-3xl"><p className="text-xl leading-relaxed text-[#F6F4EA] sm:text-2xl">Das alte Logo auf dem Fahrzeug, eine andere Farbe im Flyer, eine Website mit eigener Sprache. Im Kundengespräch entsteht so ein Flickenteppich, obwohl das Unternehmen längst Substanz hat.</p><p className="mt-7 text-base leading-relaxed text-slate-400 sm:text-lg">Kreation ist dann nicht Dekoration. Sie ist die Entscheidung, was zusammengehört, was weg kann und was im Alltag ohne Nachdenken benutzt werden muss.</p></div></div></section>
+        <PlotSteps label="02 / Der Plot" title="Von einzelnen Bausteinen zu einem brauchbaren System." steps={[{ number: "01", title: "Hinhören", text: "Wir sammeln die Reibungsmomente: Wo erklären Mitarbeitende dasselbe Angebot unterschiedlich? Wo wird Material gesucht oder neu gebaut?" }, { number: "02", title: "Ordnen", text: "Wir verbinden Positionierung, Sprache, Gestaltung und Anwendungen. Nicht als Regelwerk um seiner selbst willen, sondern für konkrete Situationen." }, { number: "03", title: "Anwenden", text: "Website, Briefschaft, Fahrzeug, Social Asset oder Präsentationsmappe greifen ineinander. So wird Wiedererkennung im Alltag sichtbar." }]} />
+        <section className="border-b border-[#242832] bg-[#050505] px-6 py-20 sm:py-28 lg:px-12 lg:py-36"><div className="container mx-auto max-w-7xl"><div className="grid gap-14 lg:grid-cols-2"><div><p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#DEFF9A]">03 / Digital umsetzen</p><h2 className="mt-5 text-4xl font-bold uppercase leading-tight tracking-[-0.04em] sm:text-5xl">Web &amp; System.</h2><div className="mt-10 space-y-px bg-[#242832]">{digitalServices.map(({ icon: Icon, title, text }) => <article key={title} className="bg-[#050505] p-7 sm:p-9"><Icon className="h-6 w-6 text-[#DEFF9A]" /><h3 className="mt-7 text-2xl font-bold uppercase tracking-tight">{title}</h3><p className="mt-4 leading-relaxed text-slate-400">{text}</p></article>)}</div></div><div><p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#DEFF9A]">04 / Greifbar machen</p><h2 className="mt-5 text-4xl font-bold uppercase leading-tight tracking-[-0.04em] sm:text-5xl">Marke &amp; Print.</h2><div className="mt-10 space-y-px bg-[#242832]">{printServices.map(({ icon: Icon, title, text }) => <article key={title} className="bg-[#111318] p-7 sm:p-9"><Icon className="h-6 w-6 text-[#DEFF9A]" /><h3 className="mt-7 text-2xl font-bold uppercase tracking-tight">{title}</h3><p className="mt-4 leading-relaxed text-slate-400">{text}</p></article>)}</div></div></div><OpenFactNote>Projektumfang, Produktionskosten, Papierstärken, Veredelungen, Lieferfristen und allfällige rechtlich relevante Claims werden je Auftrag separat geprüft und bestätigt.</OpenFactNote></div></section>
+        <section className="border-b border-[#242832] px-6 py-20 sm:py-28 lg:px-12 lg:py-36"><div className="container mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-28"><div><p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#DEFF9A]">05 / Sinnlicher Beweis</p><h2 className="mt-5 max-w-md text-4xl font-bold leading-tight tracking-[-0.04em] sm:text-5xl">Was sich im Gespräch verändert.</h2></div><div className="max-w-3xl"><p className="text-xl leading-relaxed text-[#F6F4EA] sm:text-2xl">Eine gute Umsetzung macht nicht lauter. Sie nimmt Reibung aus dem Moment, in dem jemand die Website öffnet, eine Offerte in die Hand nimmt oder nach dem richtigen Dokument fragt.</p><p className="mt-7 text-base leading-relaxed text-slate-400 sm:text-lg">Der Beweis kann ein sauberer Anfrageweg sein, eine ruhige Typografie auf Naturkarton oder eine Vorlage, die das Team beim dritten Mal noch genauso sicher benutzt.</p></div></div></section>
+        <FitCheck fits={["du nicht nur ein einzelnes Motiv, sondern einen konsistenten Auftritt brauchst", "du bereit bist, Entscheidungen zu treffen und bestehende Muster ehrlich anzuschauen", "Web, Marke und Print im Alltag zusammenspielen sollen"]} misses={["du ausschliesslich einen schnellen Werbeslogan ohne System suchst", "du jedes Medium separat und ohne gemeinsame Richtung beauftragen willst"]} />
+        <StoryFaq items={faqs} />
+        <StoryCta title="Nicht alles neu. Aber alles klarer." text="Erzähl uns, wo dein Auftritt heute auseinanderfällt. Wir prüfen gemeinsam, ob zuerst Web, Marke oder ein konkreter Touchpoint an der Reihe ist." href="/projektanfrage" label="Projekt besprechen" />
       </div>
     </Layout>
   );

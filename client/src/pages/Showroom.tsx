@@ -7,6 +7,7 @@ import React, { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 import Layout from "../components/Layout";
+import { FitCheck, OpenFactNote, PlotSteps, StoryFaq } from "../components/StoryBlocks";
 import "../showroom.css";
 
 const base = "/assets/showroom";
@@ -97,8 +98,10 @@ export default function Showroom() {
           <div className="gm-intro-copy">
             <p className="gm-kicker">DAS PRINZIP</p>
             <h2>Ein System für alles,<br /><span>was Ihre Marke berührt.</span></h2>
-            <p>Wir denken Print nicht als einzelne Artikel, sondern als zusammenhängende Materialwelt. Für regionale Dienstleister, Handwerksbetriebe und KMU in Muttenz, Basel und der Schweiz planen wir Oberfläche, Format und Veredelung passend zu Ihrem Auftritt.</p>
+            <p>Ein PDF ist schnell weitergeleitet. Im Kundentermin bleibt aber oft das liegen, was man in die Hand nehmen kann. Wir denken Print nicht als einzelne Artikel, sondern als zusammenhängende Materialwelt für regionale Dienstleister, Handwerksbetriebe und KMU.</p>
+            <p>Oberfläche, Format und Veredelung sollen nicht lauter werden als die Marke. Sie sollen das Gespräch ordnen und den nächsten Schritt greifbar machen.</p>
             <Link href="/projektanfrage"><a className="gm-text-cta gm-text-cta--dark">Projekt besprechen <ArrowUpRight size={15} /></a></Link>
+            <OpenFactNote>Auflage, Papierstärke, Veredelung, Produktionskosten und Lieferfrist werden pro Projekt anhand eines konkreten Musters oder einer Offerte bestätigt.</OpenFactNote>
           </div>
           <div className="gm-intro-paper"><img src={`${base}/paper-texture.webp`} alt="Warme Papierlagen mit sichtbarer Materialstruktur" loading="lazy" decoding="async" width={2304} height={1536} /></div>
           <div className="gm-intro-detail"><img src={`${base}/system-detail.webp`} alt="Präzise arrangierte Printmaterialien" loading="lazy" decoding="async" width={1664} height={2080} /><span>01—05 / TACTILE SYSTEM</span></div>
@@ -134,6 +137,19 @@ export default function Showroom() {
           </div>
         </section>
 
+        <section className="gm-project-intro" aria-labelledby="gm-story-title">
+          <div>
+            <p className="gm-kicker">01 / DER REIBUNGSMOMENT</p>
+            <h2 id="gm-story-title">Wenn Qualität<br /><span>nur als Zahl erscheint.</span></h2>
+          </div>
+          <div className="gm-project-intro__copy">
+            <p>Eine hochwertige Beratung landet als austauschbares Standard-PDF beim Gegenüber. Im Vergleich bleibt am Ende nur der Betrag unten rechts. Das Problem ist nicht fehlender Inhalt, sondern fehlende Form für das Gespräch.</p>
+            <p>Eine abgestimmte Mappe, ein gutes Papier oder eine sauber gebundene Publikation kann aus dem Angebot wieder einen Bezugspunkt machen.</p>
+          </div>
+        </section>
+
+        <PlotSteps label="02 / DER PLOT" title="Vom einzelnen Druckstück zum haptischen System." steps={[{ number: "01", title: "Ausgangslage", text: "Wir schauen, wo Print im Alltag auftaucht: im Kundentermin, auf dem Empfang, im Versand oder als Muster." }, { number: "02", title: "Zusammenstellen", text: "Format, Inhalt, Papier und Veredelung werden auf Zweck und Marke abgestimmt – nicht auf eine beliebige Produktliste." }, { number: "03", title: "Im Gespräch wirken", text: "Das Material ordnet Informationen, gibt Qualität eine Oberfläche und bleibt nach dem Termin als Erinnerung liegen." }]} />
+
         <section className="gm-archive">
           <aside className="gm-archive-nav" aria-label="Produktwelten">
             <p className="gm-kicker">PRODUKTWELTEN</p>
@@ -149,8 +165,11 @@ export default function Showroom() {
           </div>
         </section>
 
+        <FitCheck label="03 / PASSUNG FÜR PRINT" fits={["du im Kundentermin oder Showroom etwas zeigen und in die Hand geben willst", "Material, Gestaltung und digitale Marke aus einem Guss denken möchtest", "du bereit bist, Zweck und Haptik vor Auflage und Preis zu klären"]} misses={["du nur den billigsten Einzelartikel ohne System suchst", "du eine feste Grammatur oder Lieferfrist versprechen musst, bevor Format und Auflage geklärt sind"]} />
+        <StoryFaq label="04 / UNGESCHÖNT GEFRAGT" items={[{ question: "Muss ich bereits wissen, welches Papier ich möchte?", answer: "Nein. Der sinnvollere Start ist der Zweck: Was soll im Gespräch passieren, wie oft wird das Material benutzt und wo liegt es? Daraus ergibt sich eine nachvollziehbare Auswahl." }, { question: "Kann ich ein einzelnes Muster bestellen?", answer: "Ein Muster oder Prototyp kann sinnvoll sein, wenn Haptik und Veredelung vor einer Auflage geprüft werden sollen. Umfang und Produktionsweg werden vorher konkret bestätigt." }, { question: "Wie läuft die Freigabe ab?", answer: "Wir zeigen Gestaltung und Produktionsdaten in einer prüfbaren Etappe. Erst wenn Inhalt, Format und Ausführung freigegeben sind, wird die Produktion koordiniert." }, { question: "Sind Preise und Lieferzeiten auf der Seite ersichtlich?", answer: "Nein. Sie hängen von Format, Material, Auflage und Veredelung ab. Die konkreten Werte erscheinen in der projektspezifischen Offerte; die Seite macht bewusst keine pauschalen Versprechen." }]} />
+
         <section className="gm-showroom-cta">
-          <div><p className="gm-kicker gm-kicker--light">DER NÄCHSTE SCHRITT</p><h2>Was soll Ihre Marke<br /><span>haptisch erzählen?</span></h2></div>
+          <div><p className="gm-kicker gm-kicker--light">05 / DER NÄCHSTE SCHRITT</p><h2>Was soll Ihre Marke<br /><span>haptisch erzählen?</span></h2><p className="gm-cta-copy">Lassen Sie uns prüfen, ob zuerst ein Muster, eine Präsentationsmappe oder ein anderes Printsystem sinnvoll ist.</p></div>
           <div className="gm-showroom-cta__actions">
             <a className="gm-button gm-button--primary" href="/musterdruck">Kostenlosen Musterdruck anfordern <ArrowRight size={16} /></a>
             <Link href="/projektanfrage"><a className="gm-button gm-button--secondary">Projekt anfragen <ArrowRight size={16} /></a></Link>
